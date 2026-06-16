@@ -1,0 +1,260 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #c585db;
+    color: #583c63;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #db98e0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+/* Ajuste do tamanho e alinhamento da imagem da logo */
+.logo-img {
+    height: 40px;          /* Altera a altura da imagem (ajuste como preferir) */
+    width: auto;           /* Mantém a proporção da largura automática */
+    object-fit: contain;
+    margin-right: -15px;   /* Deixa a imagem mais próxima do texto D&D */
+    border-radius: 50%;
+}
+
+/* Garante que a imagem e o texto fiquem alinhados lado a lado */
+.navbar {
+    display: flex;
+    align-items: center;   /* Alinha tudo verticalmente no centro */
+}
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #7353d3;
+}
+
+.logo span {
+    color: #bd25eb;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #6e0da6;
+}
+
+.btn-nav {
+    background-color: #773db9c6;
+    color: #b560da;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.btn-nav:hover {
+    background-color: #e525eb;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #475569;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.primary-btn {
+    background-color: #b625eb;
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: #a61dd8;
+}
+
+.secondary-btn {
+    background-color: white;
+    color: #b560da;
+    border: 1px solid #cbd5e1;
+}
+
+.secondary-btn:hover {
+    background-color: #b560da;
+}
+
+/* ESTILOS DA NOVA SEÇÃO DE IMAGENS */
+.gallery-section {
+    padding: 80px 8%;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.gallery-section h2 {
+    font-size: 32px;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.gallery-section .subtitle {
+    color: #64748b;
+    margin-bottom: 40px;
+}
+
+.image-grid {
+    display: grid;
+    /* Cria 4 colunas iguais no desktop */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px;
+}
+
+.image-box {
+    width: 100%;
+    /* Truque do CSS para manter a proporção sempre 1:1 (quadrado perfeito) */
+    aspect-ratio: 1 / 1; 
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.image-box:hover {
+    transform: scale(1.03); /* Efeito de zoom ao passar o mouse */
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    /* Faz a imagem preencher o quadrado sem distorcer */
+    object-fit: cover; 
+}
+
+/* Features Section */
+.features {
+    padding: 80px 8%;
+    text-align: center;
+    background-color: #f8fafc;
+}
+
+.features h2 {
+    font-size: 32px;
+    color: #0f172a;
+    margin-bottom: 40px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    transition: box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    color: #0f172a;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 992px) {
+    /* No tablet, os 4 quadrados viram 2x2 */
+    .image-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .hero h1 {
+        font-size: 36px;
+    }
+    .hero-buttons {
+        flex-direction: column;
+    }
+    /* No celular, os quadrados ficam empilhados (1 por linha) */
+    .image-grid {
+        grid-template-columns: 1fr;
+    }
+}
